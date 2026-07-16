@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voyager — MVP — Voyager 跑团</title>
+<style>
+:root{
+  --bg:#f4efe4; --panel:#fbf7ee; --ink:#241d15; --dim:#6b5f4d; --line:#d9cdb6;
+  --accent:#8a5a2b; --accent2:#3d5a54; --star:#b8860b;
+  --term-bg:#1c1712; --term-ink:#e8dcc4; --term-dim:#a89778;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#15120d; --panel:#1e1a13; --ink:#ece3d2; --dim:#a89a80; --line:#3a3327;
+  --accent:#d69a5c; --accent2:#7fb0a4; --star:#e6c15c;
+  --term-bg:#0f0c08; --term-ink:#e8dcc4; --term-dim:#9a8a6c;
+}}
+:root[data-theme=light]{
+  --bg:#f4efe4; --panel:#fbf7ee; --ink:#241d15; --dim:#6b5f4d; --line:#d9cdb6;
+  --accent:#8a5a2b; --accent2:#3d5a54; --star:#b8860b;
+  --term-bg:#1c1712; --term-ink:#e8dcc4; --term-dim:#a89778;
+}
+:root[data-theme=dark]{
+  --bg:#15120d; --panel:#1e1a13; --ink:#ece3d2; --dim:#a89a80; --line:#3a3327;
+  --accent:#d69a5c; --accent2:#7fb0a4; --star:#e6c15c;
+  --term-bg:#0f0c08; --term-ink:#e8dcc4; --term-dim:#9a8a6c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 80px}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-bottom:28px}
+nav.top .inner{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+nav.top .brand{font-weight:700;margin-right:auto;letter-spacing:.02em}
+nav.top a{color:var(--dim);text-decoration:none;font-size:.92rem;padding:2px 0;border-bottom:2px solid transparent}
+nav.top a:hover{color:var(--ink)}
+nav.top a.here{color:var(--accent);border-bottom-color:var(--accent)}
+header.hero{padding:26px 0 8px}
+.kicker{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);font-family:ui-sans-serif,system-ui,sans-serif}
+h1{font-size:2.1rem;margin:.15em 0 .1em;line-height:1.15}
+.tagline{font-size:1.18rem;color:var(--dim);margin:.2em 0 1em;max-width:60ch}
+.meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:var(--dim);
+  display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta a{color:var(--accent)}
+h2{font-size:1.32rem;margin:2.2em 0 .5em;padding-bottom:.2em;border-bottom:1px solid var(--line)}
+ul.explore{padding-left:0;list-style:none;margin:.5em 0}
+ul.explore li{padding:.35em 0 .35em 1.5em;position:relative}
+ul.explore li:before{content:'⚓';position:absolute;left:0;color:var(--accent2);font-size:.9em}
+ul.explore b{color:var(--ink)}
+pre.term{background:var(--term-bg);color:var(--term-ink);border-radius:10px;padding:18px 20px;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.83rem;line-height:1.5;
+  box-shadow:0 2px 24px rgba(0,0,0,.28);border:1px solid #000}
+pre.term .c{color:var(--term-dim)}
+.frame-wrap{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 24px rgba(0,0,0,.12);background:#fff}
+.frame-wrap iframe{display:block;width:100%;height:560px;border:0;background:#fff}
+.cta{display:inline-flex;align-items:center;gap:.5em;background:var(--accent);color:#fff;text-decoration:none;
+  font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;padding:12px 22px;border-radius:8px;font-size:1.05rem;margin:.4em 0}
+.cta:hover{filter:brightness(1.08)}
+.note{color:var(--dim);font-size:.95rem;font-style:italic}
+footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:.9rem}
+footer a{color:var(--accent)}
+.sib{display:flex;flex-wrap:wrap;gap:10px;margin:.6em 0}
+.sib a{border:1px solid var(--line);border-radius:8px;padding:8px 14px;text-decoration:none;color:var(--ink);font-size:.92rem}
+.sib a:hover{border-color:var(--accent);color:var(--accent)}
+</style><script>
+(function(){var t=localStorage.getItem('voyager-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();
+</script></head><body>
+<nav class="top"><div class="inner"><span class="brand">⚓ Voyager 跑团</span><a href="https://lcb-ot.github.io/voyager-mvp/" class="here">MVP</a><a href="https://lcb-ot.github.io/voyager-deepsim/" class="">Deep Sim</a><a href="https://lcb-ot.github.io/voyager-narrative/" class="">Narrative</a><a href="https://lcb-ot.github.io/voyager-web/" class="">Web (live)</a><a href="https://lcb-ot.github.io/voyager/" class="">Combined ★</a></div></nav>
+<div class="wrap"><header class="hero">
+<div class="kicker">Iteration 0 · the foundation</div>
+<h1>Voyager — MVP</h1>
+<p class="tagline">The basic end-to-end loop, anchored to real history: journal → emergent sim → narration → a printed Gazette.</p>
+<div class="meta"><a href="https://github.com/lcb931023/on-that-day/tree/feat/voyager-ttrpg-mvp">branch: feat/voyager-ttrpg-mvp</a> <span>seed 7 · offline (deterministic)</span></div>
+</header>
+<h2>What this iteration explores</h2><ul class="explore">
+<li><b>Needs → mood → utility-AI actions</b>: each crew member scores need-driven and social actions and emits structured raw events (carouse, quarrel, gamble, brawl, counsel).</li>
+<li><b>The AI storyteller</b> (Cassandra / Phoebe / Randy) deals incidents by mean-time-between × danger × tension × adaptation — storms, scurvy, the Batavia fever, first contact, mutiny.</li>
+<li><b>Blades-in-the-Dark playbooks</b> + a <b>flashback</b> bridge between your character's autonomous life and the scene you roleplay.</li>
+<li>Everything self-stabilises so <b>hardship, not bookkeeping, drives decline</b> — deaths land in the historical &ldquo;dying time&rdquo; on the return leg.</li>
+</ul>
+<h2>A signature run</h2>
+<pre class="term"><span class="c">$ node src/cli.js sail --to 1769-07-13 --seed 7 --pc &quot;Mary Blackwood:Surgeon&quot;</span>
+
+
+⚓ HMS Endeavour — Cassandra Classic · seed 7
+
+August 26, 1768  the Bay of Biscay  mood ████████░░ 
+  This day off the Bay of Biscay, the people in good heart. HMS Endeavour departs Plymouth
+  with 94 souls to observe the Transit of Venus. First part fresh Breezes and Cloudy,
+  remainder little wind and Clear. At 2 p.m. got under Sail and put to Sea, having on
+  board 94 Persons, including Officers, Seamen, Gentlemen, and their Servants; near 18
+  Months&#x27; Provisions, 10 Carriage Guns, 12 Swivels, with good Store of Ammunition and
+  Stores of all kinds. … Tupaia won at dice off Joseph Banks. Dr. Daniel Solander won at
+  dice off Charles Green. John Ravenhill won at dice off Charles Green. Robert Molyneux
+  shared grog with Mary Blackwood below decks. John Ravenhill shared grog with Mary
+  Blackwood below decks.
+
+August 27, 1768  the Bay of Biscay  mood ████████░░ 
+  With the ship rolling easy off the Bay of Biscay, the people in good heart. First part
+  Light Airs and Clear weather, remainder fresh breezes and Cloudy. Berthed the Ship&#x27;s
+  Company, Mustered the Chests and Stove all that were unnecessary. Wind North-West,
+  North-East, South-East; course South-West; distance 77 miles; latitude 48 degrees 42
+  minutes North, longitude 6 degrees 49 minutes West; … Tom Rossiter won at dice off
+  Nicholas Young. John Gore shared grog with Mary Blackwood below decks. Mary Blackwood
+  spun a yarn with John Gore on the fo&#x27;c&#x27;sle.
+
+August 28, 1768  the Bay of Biscay  mood ████████░░ 
+  This day off the Bay of Biscay, the people in good heart. Former part fresh Gales and
+  Hazey with rain; remainder a Moderate breeze and Cloudy. Wind Easterly; course South 48
+  degrees West; distance 130 miles; latitude 47 degrees 16 minutes North, longitude 9
+  degrees 7 minutes West; at noon Lizard North 40 degrees 5 minutes East; 69 leagues.
+  Joseph Banks won at dice off James Magra.
+
+August 29, 1768  the Bay of Biscay  mood ████████░░ 
+  This day off the Bay of Biscay, the people in good heart. Light Airs and Hazey the Most
+  part of these 24 hours with some Rain. Wind North-Westerly; course South 21 degrees
+  West; distance 41 miles; latitude 46 degrees 38 minutes North, longitude 9 degrees 29
+  minutes West; at noon, Lizard North 37 degrees 45 minutes East, 86 leagues. Lt. James
+  Cook won at dice off Stephen Forwood. John Ravenhill won at dice off Jonathan Monkhouse.
+  Zachary Hicks shared grog with Mary Blackwood below decks.
+
+August 30, 1768  the Bay of Biscay  mood ████████░░ 
+  With the ship pitching hard off the Bay of Biscay, the people in good heart. Fresh Gales
+  all these 24 Hours. At 1/2 past 1 p.m. Spoke with His Majesty&#x27;s Ship Guardaloupe; at 6
+  Close Reeft the Topsails, and got down the Top Gallant Yards. Wind Westerly; course
+  South 27 degrees West; distance 33 miles; latitude 46 degrees 9 minutes North, longitude
+  9 degrees 52 minutes West; … Lt. James Cook won at dice off John Ravenhill. Zachary
+  Hicks won at dice off Mary Blackwood.
+
+August 31, 1768  the Bay of Biscay  mood ████████░░ 
+  Since the last glass off the Bay of Biscay, the people in good heart. First and Middle
+  parts, Moderate breezes and Clear; Latter, fresh Gales and Cloudy. At 6 p.m. loosed the
+  2nd Reef out of the Topsails, and at 8 a.m. took them in again; at Noon Tacked and stood
+  to the North-West, having stood before to the Southward. Wind West to South-West; course
+  South 36 degrees East; … John Gore won at dice off Joseph Banks. Charles Green won at
+
+<span class="c">  … (voyage continues) …</span>
+
+
+<span class="c">$ node src/cli.js crew --to 1771-07-10 --seed 7</span>
+
+
+— Ship&#x27;s Company —
+  🙂 Lt. James Cook         Commander          mood 0.86 health 1.00
+  † Joseph Banks           Naturalist — the Batavia flux
+  † Dr. Daniel Solander    Botanist — washed overboard in the gale
+  🙂 Charles Green          Astronomer         mood 0.70 health 1.00
+  🙂 Zachary Hicks          Second Lieutenant  mood 0.73 health 1.00
+  🙂 Robert Molyneux        Master             mood 0.79 health 1.00
+  🙂 John Gore              Third Lieutenant   mood 0.78 health 1.00
+  🙂 Stephen Forwood        Gunner             mood 0.76 health 1.00
+  🙂 Jonathan Monkhouse     Midshipman         mood 0.80 health 1.00
+  🙂 Nicholas Young         Surgeon&#x27;s Boy      mood 0.80 health 1.00
+  🙂 John Ravenhill         Sailmaker          mood 0.93 health 1.00
+  🙂 Tupaia                 Navigator-Priest   mood 0.80 health 1.00
+  🙂 James Magra            Able Seaman        mood 0.83 health 1.00
+  † Richard Orton          Captain&#x27;s Clerk — the Batavia flux
+  🙂 Sam Evans              Quartermaster      mood 0.69 health 1.00
+  🙂 Tom Rossiter           Drummer            mood 0.72 health 1.00
+
+  13 living, 3 dead of 16 souls.
+
+</pre>
+<h2>The Gazette it prints</h2>
+<p class="note">A period broadsheet the game generates from the run — real dispatches of record woven with the crew's own emergent exploits.</p>
+<div class="frame-wrap"><iframe src="./gazette.html" title="The Endeavour Gazette" loading="lazy"></iframe></div>
+<footer>
+<p>One of five parallel builds of <b>Voyager 跑团</b> — an AI × human tabletop-RPG layer on <a href="https://github.com/lcb931023/on-that-day">on-that-day</a>'s Voyage Mode, anchored to Cook's real Endeavour journal. See the others:</p>
+<div class="sib"><a href="https://lcb-ot.github.io/voyager-deepsim/">Deep Sim →</a><a href="https://lcb-ot.github.io/voyager-narrative/">Narrative →</a><a href="https://lcb-ot.github.io/voyager-web/">Web (live) →</a><a href="https://lcb-ot.github.io/voyager/">Combined ★ →</a></div>
+</footer></div></body></html>
